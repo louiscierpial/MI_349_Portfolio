@@ -1,11 +1,24 @@
-:root{
+:root, [data-theme="light"]{
     --primaryBg: #e0e0e2;
     --primaryText: #502419;
     --primaryNav: #18453b;
+    --primaryFoot: #0A2463;
+    --primaryHover: #9D9DA3;
+    --primaryArticle: #EFEFF0;
+    --primaryAddressHover: #8FB339;
     --standardGap: 40px;
     --subStandardGap: 1.5rem;
 } /*Custom variables assigned to specific values. px standard-gap = 40...*/
 
+[data-theme="dark"]{
+    --primaryBg: #2a2e45;
+    --primaryText: #fcfff7;
+    --primaryNav: #67a283;
+    --primaryFoot: #9da38f;
+    --primaryHover: #3E4465;
+    --primaryArticle: #4a6fa5;
+    --primaryAddressHover: #8FB339;
+}
 *{
     box-sizing: border-box;
 }
@@ -63,7 +76,7 @@ header{
 footer{
     margin: var(--subStandardGap);
     padding: var(--subStandardGap);
-    background: #0A2463;
+    background: var(--primaryFoot);
     color: var(--primaryBg);
     text-align: center;
     font-size: 0.7rem;
@@ -76,8 +89,6 @@ nav{
     background: var(--primaryNav);
    margin: 1.25rem auto;
     padding: 0.75rem 1rem;
-    /* width: fit-content;
-    border-radius: 0.5rem;*/
     grid-column: span 5 / span 5;
     align-self: center;
     border-radius: 0.5rem;
@@ -101,7 +112,7 @@ nav a{
 }
 
 nav a:hover{
-    color: #9D9DA3;
+    color: var(--primaryHover);
 }
 
 .seniorPhoto{
@@ -109,6 +120,7 @@ nav a:hover{
     margin-top: 5px;
     margin-bottom: 5px;
     width: 15%;
+    border-radius: 0.5rem;
 }
 /*
 .alienImages{
@@ -121,6 +133,20 @@ nav a:hover{
     vertical-align: middle;
     margin: 0 4%;
 }*/
+
+button{ /* not working */
+    display: block;
+    margin-left: auto;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    justify-content: flex-end;
+    background-color: var(--primaryNav);
+    color: var(--primaryBg);
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+}
 
 #projects{
     display: grid;
@@ -136,7 +162,7 @@ nav a:hover{
 #projects article{
     margin: 0;
     padding: 20px;
-    background: #EFEFF0;
+    background: var(--primaryArticle);
     text-align: center;
 }
 
@@ -253,7 +279,7 @@ nav a:hover{
 }
 
 #contact address a:hover{
-    color:#8FB339;
+    color:var(--primaryAddressHover);
     text-decoration: underline;
 }
 
