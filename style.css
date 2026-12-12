@@ -27,9 +27,6 @@ body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     background: var(--primaryBg);
     color: var(--primaryText);
-    /*margin-left: var(--subStandardGap);
-    margin-right: var(--subStandardGap);
-    margin-bottom: var(--subStandardGap);*/
     margin: 0 auto;
     width: 100%;
     max-width: 1150px;
@@ -121,19 +118,8 @@ nav a:hover{
     width: 15%;
     border-radius: 0.5rem;
 }
-/*
-.alienImages{
-    text-align: center;
-    margin-top: 20px;
-}
 
-.alienImages img{
-    display: inline-block;
-    vertical-align: middle;
-    margin: 0 4%;
-}*/
-
-button{ /* not working */
+button{
     display: block;
     margin-left: auto;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
