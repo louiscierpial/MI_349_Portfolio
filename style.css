@@ -39,7 +39,6 @@ body {
 p{
     line-height: 1.6;
     margin-bottom: 1rem;
-    font-size: 1rem;
 }
 
 h1{
@@ -64,7 +63,7 @@ main h2{
 }
 
 h3{
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: bold;
 }
 
@@ -183,6 +182,10 @@ button{ /* not working */
 
 @media (min-width: 576px){
     p{
+        font-size: 0.65rem;
+    }
+
+    address p{
         font-size: 1.15rem;
     }
 
@@ -205,6 +208,10 @@ button{ /* not working */
 
 @media (min-width: 768px){
     p{
+        font-size: 0.8rem;
+    }
+
+    address p{
         font-size: 1.25rem;
     }
 
@@ -232,6 +239,7 @@ button{ /* not working */
 @media (min-width: 1024px){
     body{
         padding: 75px;
+        padding-bottom: 0px;
     }
 
     h1{
@@ -243,6 +251,10 @@ button{ /* not working */
     }
 
     p{
+        font-size: 1rem;
+    }
+    
+    address p{
         font-size: 1.4rem;
     }
 
