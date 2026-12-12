@@ -8,3 +8,10 @@ toggleButton.addEventListener("click", () => {
 });
 
 ScrollReveal().reveal('.site', {delay: 1000});
+
+//AI Prompt
+document.querySelectorAll('img').forEach(img => {
+  if (img.alt && !img.title) {
+    img.title = img.alt;
+  }
+});
