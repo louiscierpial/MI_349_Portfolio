@@ -244,3 +244,30 @@ Key Enhancements
 For a visual walkthrough of building this feature from scratch, check out this step-by-step tutorial on YouTube.
 If you're using a specific CSS framework (like Tailwind or Bootstrap) or want to swap images and icons between themes, let me know and I can adjust the code for your setup!"
 
+Prompt: "how to make hovering over an image reveal its alt text"
+Answer: "This is the fastest way to make every image on your site automatically show its alt text in a standard browser pop-up box on hover.
+javascript
+document.querySelectorAll('img').forEach(img => {
+  if (img.alt && !img.title) {
+    img.title = img.alt;
+  }
+});
+Use code with caution.
+• How it works. It finds all <img> tags on the page and sets their title attribute equal to their alt attribute (as long as a title isn't already set).
+• Trade-off. You cannot style the pop-up box, and it won't trigger on mobile touchscreens."
+
+Prompt: "Does my markup include ARIA labels and proper landmark elements? *copied HTML code*"
+Answer: "Your markup contains no ARIA labels or ARIA attributes, and it uses mostly proper landmark elements—with one control sitting outside any landmark and four <section> elements that aren't exposed as landmarks yet.1. Landmark Elements AuditElementStatusNotes<header>Proper (banner)Top-level child of <body>, so it automatically maps to the banner landmark.<nav id="menu">Proper (navigation)Correctly uses <nav>, though adding an aria-label is best practice.<main class="site">Proper (main)Correctly wraps the primary page content.<footer>Proper (contentinfo)Top-level child of <body>, so it maps to contentinfo.<button id="theme">OrphanedSits directly inside <body> outside of any landmark. Screen reader users navigating by landmarks can miss it.<section> (×4)Not landmarks yetA <section> only becomes a region landmark when given an accessible name via aria-labelledby or aria-label.2. Recommended ARIA & Landmark FixesYou don't need ARIA everywhere—native HTML elements like <header>, <main>, and <footer> already carry built-in semantics. Focus on these four targeted updates:Move the theme button into <header> and expose its statePlacing the button inside <header> puts it inside a landmark. Adding aria-pressed (which you toggle between "true" and "false" in utilities.js) tells assistive tech whether the alternate theme is active.HTML<header>
+    <button id="theme" type="button" aria-pressed="false">Switch Theme</button>
+    ...
+</header>
+Label your <nav> landmarkAdding aria-label distinguishes the navigation landmark in a screen reader's landmark list (and prevents confusion if you add footer navigation later).HTML<nav id="menu" class="wayfinder" aria-label="Primary">
+Name your <section> elements with aria-labelledbyLinking each <section> to its heading turns it into a navigable region landmark without duplicating text:HTML<section id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    ...
+</section>
+(Apply the same pattern to #hero, #projects, and #contact.)Clarify the headshot link's accessible nameRight now, <a href="..."><img alt="My headshot"></a> announces as "Link, My headshot", which doesn't indicate where the link goes. Either update the alt text to describe the destination or add an aria-label to the <a>:HTML<a href="https://louiscierpial.netlify.app/" aria-label="Louis Cierpial – Home">
+    <img src="seniorPhotoCropped.jpeg" class="seniorPhoto" alt="">
+</a>
+(One small non-accessibility catch: in your #about paragraph, "unior" is missing the "j" in "junior".)"
+

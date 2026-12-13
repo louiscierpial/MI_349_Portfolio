@@ -42,6 +42,10 @@ h1{
         font-size: 1.25em;
 }
 
+h4{
+    text-align: left;
+}
+
 img{
     max-width: 100%;
     height: auto;
@@ -133,6 +137,29 @@ button{
     cursor: pointer;
 }
 
+button:hover{
+    color: var(--primaryHover);
+}
+
+.links{
+    font-style: normal;
+    margin-left: 0;
+    font-size: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.links a{
+    color: var(--primaryText);
+}
+
+.links a:hover{
+    color:var(--primaryAddressHover);
+    text-decoration: underline;
+}
+
 #projects{
     display: grid;
     grid-template-columns: 1fr;
@@ -148,12 +175,10 @@ button{
     margin: 0;
     padding: 20px;
     background: var(--primaryArticle);
-    text-align: center;
 }
 
-#projects article h3,
-#projects article p{
-    text-align: left;
+#projects figure{
+    text-align: center;
 }
 
 #projects img{
@@ -162,6 +187,7 @@ button{
     max-width: calc(100% - 0.5rem);
     height: auto;
     margin: 0.5rem 0.25rem;
+    border: 2px solid black;
 }
 
 /*Prompt: "I am running into an issue with modulating text size based on different dimensions of screens. I'm looking to have a mobile-first approach utilizing @media queries for modulating text size and other proportions for different screen dimensions, using the min-width property within media queries. Can you help me develop some code that modulates <p> text size based on screen dimensions? Please only modify CSS code and do not touch any HTML."*/
@@ -169,6 +195,10 @@ button{
 @media (min-width: 576px){
     p{
         font-size: 0.65rem;
+    }
+
+    figcaption{
+        font-size: 0.5rem;
     }
 
     address p{
@@ -195,6 +225,10 @@ button{
 @media (min-width: 768px){
     p{
         font-size: 0.8rem;
+    }
+
+    figcaption{
+        font-size: 0.7rem;
     }
 
     address p{
@@ -239,6 +273,9 @@ button{
     p{
         font-size: 1rem;
     }
+    figcaption{
+        font-size: 0.9rem;
+    }
     
     address p{
         font-size: 1.4rem;
@@ -260,25 +297,6 @@ button{
 #hero{
     text-align: center;
     font-size: 2rem;
-}
-
-#contact address{
-    font-style: normal;
-    margin-left: 0;
-    font-size: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-}
-
-#contact address a{
-    color: var(--primaryText);
-}
-
-#contact address a:hover{
-    color:var(--primaryAddressHover);
-    text-decoration: underline;
 }
 
 /*Prompt: "I am running into an issue with modulating text size based on different dimensions of screens. I'm looking to have a mobile-first approach utilizing @media queries for modulating text size and other proportions for different screen dimensions, using the min-width property within media queries. Can you help me develop some code that modulates <p> text size based on screen dimensions? Please only modify CSS code and do not touch any HTML."*/

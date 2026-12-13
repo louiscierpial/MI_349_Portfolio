@@ -9,7 +9,7 @@ toggleButton.addEventListener("click", () => {
 
 ScrollReveal().reveal('.site', {delay: 1000});
 
-//AI Prompt
+//Prompt: "how to make hovering over an image reveal its alt text"
 document.querySelectorAll('img').forEach(img => {
   if (img.alt && !img.title) {
     img.title = img.alt;
